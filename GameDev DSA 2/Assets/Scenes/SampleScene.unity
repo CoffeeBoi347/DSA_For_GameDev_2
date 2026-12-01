@@ -225,7 +225,7 @@ GameObject:
   - component: {fileID: 2119203831}
   - component: {fileID: 2119203832}
   m_Layer: 0
-  m_Name: DamageAnalyzer
+  m_Name: InPlacePrefixItem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -255,7 +255,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2119203829}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 648cbbaaea00b4740aa416160f7446ec, type: 3}
+  m_Script: {fileID: 11500000, guid: aaf7be3bba80d0742a10f233d804ad29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
