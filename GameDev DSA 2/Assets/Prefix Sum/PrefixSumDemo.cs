@@ -5,27 +5,33 @@ using UnityEngine;
 /// </summary>
 public class PrefixSumDemo : MonoBehaviour
 {
-    int[] damage = { 10, 20, 30, 40, 50 };
-
-    int[] GetPrefixSum(int[] ogArr)
+    public static int[] BuildPrefixSumStandard(int[] arr)
     {
-        int[] arr = new int[ogArr.Length];
-        arr[0] = ogArr[0];
-        
-        for (int i = 1; i < ogArr.Length; i++)
+        int n = arr.Length;
+        int[] prefixSum = new int[n];
+        prefixSum[0] = arr[0];
+
+        for (int i = 1; i < n; i++)
         {
-            arr[i] = arr[i - 1] + ogArr[i];
+            prefixSum[i] = prefixSum[i - 1] + arr[i];
         }
 
+        return prefixSum;
+    }
+
+    public static int[] BuildInPlacePrefixSum(int[] arr)
+    {
+        int n = arr.Length;
+        for (int i = 1; i < n; i++)
+        {
+            arr[i] += arr[i - 1];
+        }
         return arr;
     }
 
-    private void Start()
+    public static int GetRangeSum(int[] prefix, int left, int right)
     {
-        int[] pref = GetPrefixSum(damage);
-        foreach (int value in pref)
-        {
-            Debug.Log(value);
-        }
+        if (left == 0) return prefix[right];
+        return prefix[right] - prefix[left - 1];
     }
 }
